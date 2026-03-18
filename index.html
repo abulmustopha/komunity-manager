@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus | Community Manager</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Icon Font -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="dark-theme">
+    <div class="mesh-background">
+        <div class="gradient-sphere sphere-1"></div>
+        <div class="gradient-sphere sphere-2"></div>
+        <div class="gradient-sphere sphere-3"></div>
+    </div>
+
+    <div class="login-container" id="login-screen" style="display: none;">
+        <div class="glass-card login-box">
+            <div class="logo justify-center" style="justify-content: center; margin-bottom: 0.5rem; font-size: 2rem;">
+                <i class="ri-community-fill"></i>
+                <span>Nexus</span>
+            </div>
+            <p style="text-align: center; color: var(--text-muted); margin-bottom: 2rem;">Admin Access Requires Password
+            </p>
+            <form id="login-form">
+                <div class="form-group">
+                    <input type="password" id="login-password" placeholder="Enter secure password" required>
+                </div>
+                <div id="login-error" class="text-danger"
+                    style="display: none; font-size: 0.85rem; margin-top: -1rem; margin-bottom: 1rem; text-align: center;">
+                    Incorrect password.</div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Unlock
+                    Application</button>
+                <button type="button" class="btn" id="close-login-btn"
+                    style="width: 100%; justify-content: center; margin-top: 0.5rem; background: rgba(255,255,255,0.1);">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="app-container" id="app-container" style="display: flex;">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar glass-panel">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="ri-community-fill"></i>
+                    <span>Nexus</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-target="dashboard">
+                    <i class="ri-dashboard-line"></i>
+                    <span>Overview</span>
+                </a>
+                <a href="#" class="nav-item" data-target="announcements">
+                    <i class="ri-megaphone-line"></i>
+                    <span>Announcements</span>
+                </a>
+                <a href="#" class="nav-item" data-target="fundraising">
+                    <i class="ri-hand-heart-line"></i>
+                    <span>Fund Raising</span>
+                </a>
+                <a href="#" class="nav-item" data-target="mapping">
+                    <i class="ri-map-pin-user-line"></i>
+                    <span>House Mapping</span>
+                </a>
+                <a href="#" class="nav-item" data-target="representatives">
+                    <i class="ri-group-line"></i>
+                    <span>Representatives</span>
+                </a>
+                <a href="#" class="nav-item" data-target="dues">
+                    <i class="ri-wallet-3-line"></i>
+                    <span>Dues Register</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <img id="user-avatar" src="https://ui-avatars.com/api/?name=Guest&background=64748b&color=fff"
+                        alt="User" class="avatar">
+                    <div class="user-info">
+                        <span id="user-name" class="user-name">Guest</span>
+                        <span id="user-role" class="user-role">View Only</span>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 0.5rem;">
+                    <button id="login-btn" class="icon-btn text-primary" title="Admin Login">
+                        <i class="ri-login-circle-line"></i>
+                    </button>
+                    <button id="logout-btn" class="icon-btn text-danger" title="Admin Logout" style="display: none;">
+                        <i class="ri-logout-circle-line"></i>
+                    </button>
+                    <button id="change-pwd-btn" class="icon-btn" title="Change Password" style="display: none;">
+                        <i class="ri-lock-password-line"></i>
+                    </button>
+                    <button id="theme-toggle" class="icon-btn" title="Toggle Theme">
+                        <i class="ri-sun-line"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-header glass-panel" style="height: auto; min-height: 80px; padding: 1.25rem 2rem;">
+                <div style="display: flex; flex-direction: column;">
+                    <h1 id="community-name-display"
+                        style="font-size: 2.2rem; font-weight: 800; letter-spacing: 1px; background: linear-gradient(135deg, var(--text-main), var(--primary-light)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.2rem; line-height: 1.2;">
+                        Nexus Community</h1>
+                    <div id="page-title"
+                        style="font-size: 1rem; color: var(--text-muted); font-weight: 500; letter-spacing: 1px; text-transform: uppercase;">
+                        Overview</div>
+                </div>
+                <div class="header-actions">
+                    <button id="edit-community-name-btn" class="btn btn-primary"
+                        style="display: none; padding: 0.5rem 1rem; font-size: 0.9rem;">
+                        <i class="ri-edit-line"></i> Edit Name
+                    </button>
+                    <div class="search-bar">
+                        <i class="ri-search-line"></i>
+                        <input type="text" placeholder="Search houses, reps, dues...">
+                    </div>
+                    <button class="icon-btn notification-btn">
+                        <i class="ri-notification-3-line"></i>
+                        <span class="badge">3</span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="content-view" id="content-area">
+                <!-- Dynamic Content Loads Here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal-overlay hidden" id="profile-modal">
+        <div class="modal glass-panel">
+            <button class="close-modal"><i class="ri-close-line"></i></button>
+            <div class="modal-content" id="modal-body">
+                <!-- Dynamic Modal Content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
